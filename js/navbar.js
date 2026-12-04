@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!menu) return;
 
-  // 1. Menú desplegable en celulares
+  // para celulares
   if (btnMenu) {
     btnMenu.addEventListener('click', () => {
       const abierto = menu.classList.toggle('abierto');
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Resaltar enlace de la página actual
+  // enlace de la página actual
   const paginaActual = window.location.pathname.split('/').pop() || 'index.html';
   const enlaces = menu.querySelectorAll('a');
 
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 3. Mostrar u ocultar opciones según el rol
+  // ocultar opciones según el rol
   const rolUsuario = menu.getAttribute('data-rol') || 'invitado';
 
   enlaces.forEach(enlace => {
