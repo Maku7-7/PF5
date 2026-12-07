@@ -1,4 +1,5 @@
 <?php
+include("conexiones.php");
 ?>
 <!DOCTYPE html>
 <html lang="es">
