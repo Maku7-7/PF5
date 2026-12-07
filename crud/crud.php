@@ -1,88 +1,116 @@
 <?php
-include("conexiones.php");
+session_start();
+if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
+    header("Location: index.html");
+    exit();
+}
+
+include("conexion.php");
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>CRUD de Aplicaciones</title>
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestionar Apps | Uso Móvil</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <header class="encabezado-principal">
+    <div class="contenedor-logo">
+      <img src="img/logocbt.jpg" alt="Logo CBTis 217" class="logo">
+    </div>
 
-    <header>
-        <h1>Sistema de Encuesta Movil</h1>
-    </header>
+    <button id="btn-menu" class="boton-menu" aria-label="Abrir menú" aria-expanded="false">
+      ☰
+    </button>
 
-    <nav>
-        <a href="dashboard.php">Inicio</a>
-        <a href="crud.php">Apps</a>
-        <a href="encuesta.php">Encuesta</a>
-        <a href="reportes.php">Reportes</a>
-        <a href="logout.php">Salir</a>
+    <nav id="menu-principal" class="menu-principal" data-rol="admin">
+      <ul>
+        <li><a href="encuesta.html" data-role="all">Responder Encuesta</a></li>
+        <li><a href="index.html" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="dashboard.php" data-role="admin">Dashboard</a></li>
+        <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
+        <li><a href="reportes.php" data-role="admin">Reportes</a></li>
+        <li><a href="logout.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+      </ul>
     </nav>
+  </header>
+  <main class="contenedor">
+    <section class="intro-seccion">
+      <h1>Gestión de Aplicaciones</h1>
+      <hr class="linea-vino">
+      <p>Agrega, modifica o elimina las aplicaciones disponibles para la encuesta.</p>
+    </section>
 
-    <main>
-        <section>
-            <h2>Agregar Aplicacion</h2>
-            <form action="guardar.php" method="POST" id="formApp">
-                <label for="nombre">Nombre de la App:</label><br>
-                <input type="text" id="nombre" name="nombre" required><br><br>
+    <section class="card">
+      <h2>Agregar Aplicación</h2>
+      <form action="guardar.php" method="POST" id="formApp">
+        <fieldset class="seccion-formulario">
+          <legend>Datos de la App</legend>
 
-                <label for="categoria">Tipo / Categoria:</label><br>
-                <select id="categoria" name="categoria" required>
-                    <option value="">Selecciona una opcion</option>
-                    <option value="Productiva">Productiva</option>
-                    <option value="No productiva">No productiva</option>
-                </select><br><br>
+          <div class="grupo-campo">
+            <label for="nombre">Nombre de la App:</label>
+            <input type="text" id="nombre" name="nombre" required>
+          </div>
 
-                <label for="desarrollador">Desarrollador:</label><br>
-                <input type="text" id="desarrollador" name="desarrollador"><br><br>
+          <div class="grupo-campo">
+            <label for="categoria">Tipo / Categoría:</label>
+            <select id="categoria" name="categoria" required>
+              <option value="">Selecciona una opción...</option>
+              <option value="Productiva">Productiva</option>
+              <option value="No productiva">No productiva</option>
+            </select>
+          </div>
 
-                <button type="submit">Guardar App</button>
-            </form>
-        </section>
+          <div class="grupo-campo">
+            <label for="desarrollador">Desarrollador:</label>
+            <input type="text" id="desarrollador" name="desarrollador">
+          </div>
+        </fieldset>
+        <button type="submit" class="btn btn-primario">Guardar App</button>
+      </form>
+    </section>
 
-        <section>
-            <h2>Lista de Aplicaciones</h2>
-            <table border="1">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Categoria</th>
-                        <th>Desarrollador</th>
-                        <th>Opciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php
-                    $sql = "SELECT * FROM aplicaciones";
-                    $res = mysqli_query($conn, $sql);
+    <section class="card">
+      <h2>Lista de Aplicaciones</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Desarrollador</th>
+            <th>Opciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php
+          $sql = "SELECT * FROM aplicaciones";
+          $res = mysqli_query($conn, $sql);
+          while($row = mysqli_fetch_assoc($res)){
+              echo "<tr>";
+              echo "<td>" . $row['id_app'] . "</td>";
+              echo "<td>" . $row['nombre'] . "</td>";
+              echo "<td>" . $row['categoria'] . "</td>";
+              echo "<td>" . $row['desarrollador'] . "</td>";
+              echo "<td>";
+              echo "<a href='editar.php?id=" . $row['id_app'] . "'>Editar</a> ";
+              echo "<a href='Eliminar.php?id=" . $row['id_app'] . "' class='btn-borrar'>Eliminar</a>";
+              echo "</td>";
+              echo "</tr>";
+          }
+          ?>
+        </tbody>
+      </table>
+    </section>
+  </main>
 
-                    while($row = mysqli_fetch_assoc($res)){
-                        echo "<tr>";
-                        echo "<td>" . $row['id_app'] . "</td>";
-                        echo "<td>" . $row['nombre'] . "</td>";
-                        echo "<td>" . $row['categoria'] . "</td>";
-                        echo "<td>" . $row['desarrollador'] . "</td>";
-                        echo "<td>";
-                        echo "<a href='editar_app.php?id=" . $row['id_app'] . "'>Editar</a> ";
-                        echo "<a href='eliminar_app.php?id=" . $row['id_app'] . "' class='btn-borrar'>Eliminar</a>";
-                        echo "</td>";
-                        echo "</tr>";
-                    }
-                    ?>
-                </tbody>
-            </table>
-        </section>
-    </main>
+  <footer class="pie-pagina">
+    <p>Diciembre de 2026 | CBTis 217 | Proyecto Final Programación 5° Semestre</p>
+  </footer>
 
-    <footer>
-        <p>Proyecto Final Programacion</p>
-    </footer>
-
-    <script src="script.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/validaciones.js"></script>
 </body>
 </html>
-
