@@ -20,20 +20,21 @@ CREATE TABLE aplicaciones (
     fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
+DROP TABLE IF EXISTS respuestas_encuesta;
+
 CREATE TABLE respuestas_encuesta (
     id_respuesta INT AUTO_INCREMENT PRIMARY KEY,
     id_app INT NOT NULL,
     edad INT NOT NULL,
-    frecuencia_uso ENUM('Diario', 'Semanal', 'Mensual', 'Rara vez') NOT NULL,
-    horas_promedio DECIMAL(4,2) NOT NULL,
-    calificacion TINYINT NOT NULL CHECK (calificacion BETWEEN 1 AND 5),
-    comentarios TEXT NULL,
+    genero VARCHAR(30) NOT NULL,
+    horas_diarias DECIMAL(4,2) NOT NULL,
     fecha_respuesta TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_app_encuesta 
         FOREIGN KEY (id_app) REFERENCES aplicaciones(id_app) 
         ON DELETE CASCADE 
         ON UPDATE CASCADE
 ) ENGINE=InnoDB;
+
 
 -- en la parte de la llave foranea se añadio el "on delete" para que tambien se borre la encuesta
 -- al borrar una aplicacion

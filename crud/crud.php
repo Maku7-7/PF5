@@ -16,7 +16,7 @@ include("conexiones.php");
 
     <nav>
         <a href="dashboard.php">Inicio</a>
-        <a href="crud_apps.php">Apps</a>
+        <a href="crud.php">Apps</a>
         <a href="encuesta.php">Encuesta</a>
         <a href="reportes.php">Reportes</a>
         <a href="logout.php">Salir</a>
@@ -25,7 +25,7 @@ include("conexiones.php");
     <main>
         <section>
             <h2>Agregar Aplicacion</h2>
-            <form action="guardar_app.php" method="POST" id="formApp">
+            <form action="guardar.php" method="POST" id="formApp">
                 <label for="nombre">Nombre de la App:</label><br>
                 <input type="text" id="nombre" name="nombre" required><br><br>
 
