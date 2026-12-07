@@ -5,7 +5,7 @@ if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
     exit();
 }
 
-include("conexion.php");
+include("conexiones.php");
 ?>
 <!DOCTYPE html>
 <html lang="es">
