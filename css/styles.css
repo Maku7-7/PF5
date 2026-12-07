@@ -1,0 +1,285 @@
+:root {
+  --clr-vino: #681d32;
+  --clr-vino-osc: #4e1424;
+  --clr-fondo: #ffffff;
+  --clr-txt: #2b2b2b;
+  --clr-txt-suave: #666666;
+  --clr-borde: #e0e0e0;
+
+  --clr-err: #c62828;
+  --clr-err-bg: #ffebee;
+  --clr-ok: #2e7d32;
+  --clr-ok-bg: #e8f5e9;
+
+  --rad-card: 14px;
+  --rad-input: 8px;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --fnt-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fnt-base);
+  background-color: var(--clr-fondo);
+  color: var(--clr-txt);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.encabezado-principal{
+  background-color: var(--clr-vino);
+  color: #ffffff;
+  padding: 0.75rem 2.5rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.contenedor-logo{
+  display: flex;
+  align-items: center;
+}
+
+.logo{
+  height: 48px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.menu-principal ul{
+  list-style: none;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.menu-principal a{
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+
+.menu-principal a:hover,
+.menu-principal a.activo{
+  border-bottom: 2px solid #ffffff;
+}
+
+.boton-menu {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  font-size: 1.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--rad-input);
+  cursor: pointer;
+}
+.contenedor {
+  width: 100%;
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  flex: 1;
+}
+
+.intro-seccion {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 2rem auto;
+}
+
+.intro-seccion h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--clr-vino);
+  margin-bottom: 0.75rem;
+}
+
+.linea-vino {
+  border: none;
+  height: 2px;
+  background-color: var(--clr-vino);
+  margin: 0 auto 1rem auto;
+  width: 100%;
+}
+
+.intro-seccion p {
+  color: var(--clr-txt-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.card {
+  background: var(--clr-fondo);
+  border: 1px solid var(--clr-borde);
+  border-top: 4px solid var(--clr-vino);
+  border-radius: var(--rad-card);
+  box-shadow: var(--sombra);
+  padding: 2.25rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card-login {
+  max-width: 460px;
+}
+
+fieldset {
+  border: none;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.grupo-campo {
+  margin-bottom: 1.35rem;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  color: var(--clr-vino);
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--clr-borde);
+  border-radius: var(--rad-input);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--clr-txt);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--clr-vino);
+  box-shadow: 0 0 0 3px rgba(104, 29, 50, 0.12);
+}
+
+input.campo-error {
+  border-color: var(--clr-err);
+  background-color: var(--clr-err-bg);
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primario {
+  background-color: var(--clr-vino);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: var(--clr-vino-osc);
+}
+
+.btn-ancho {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.alert {
+  padding: 0.85rem 1rem;
+  border-radius: var(--rad-input);
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert-error {
+  background-color: var(--clr-err-bg);
+  color: var(--clr-err);
+  border: 1px solid var(--clr-err);
+}
+
+.alert-exito {
+  background-color: var(--clr-ok-bg);
+  color: var(--clr-ok);
+  border: 1px solid var(--clr-ok);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--clr-txt-suave);
+}
+
+.card-footer a {
+  color: var(--clr-vino);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
+.pie-pagina {
+  background-color: var(--clr-vino);
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .encabezado-principal {
+    padding: 0.75rem 1.25rem;
+    justify-content: space-between;
+  }
+
+  .boton-menu {
+    display: block;
+  }
+
+  .menu-principal {
+    display: none;
+    width: 100%;
+    margin-top: 0.75rem;
+  }
+
+  .menu-principal.abierto {
+    display: block;
+  }
+
+  .menu-principal ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
