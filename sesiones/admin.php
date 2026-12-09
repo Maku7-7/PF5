@@ -17,7 +17,7 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "admin") {
 <body>
 
 <header>
-    <h1>Panel de administrador</h1>
+    <h1>Administrador</h1>
 </header>
 
 <main>
