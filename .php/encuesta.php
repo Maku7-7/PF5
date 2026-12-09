@@ -11,7 +11,7 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "encuestado") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Encuesta</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
@@ -23,7 +23,7 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "encuestado") {
     <section class="login">
         <h2>Bienvenido, <?php echo htmlspecialchars($_SESSION["usuario"]); ?></h2>
         <p>Vas a realizar una encuesta.</p>
-        <a href="cerrar_sesion.php">Cerrar sesión</a>
+        <a href="cerrar.php">Cerrar sesión</a>
     </section>
 </main>
 </body>
