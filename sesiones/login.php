@@ -31,7 +31,7 @@ if (isset($_SESSION["rol"])) {
             <p class="error">Usuario o contraseña incorrectos</p>
         <?php } ?>
 
-        <form action="validar_login.php" method="POST">
+        <form action="validarLogin.php" method="POST">
             <label for="usuario">Usuario:</label>
             <input type="text" id="usuario" name="usuario" required>
             <label for="contrasena">Contraseña:</label>

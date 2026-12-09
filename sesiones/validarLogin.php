@@ -4,7 +4,7 @@ require_once "conexion.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $usuario = $_POST["usuario"];
-    $contrasena = $_POST["contrasena"]
+    $contrasena = $_POST["contrasena"];
     $sql = $conexion->prepare("SELECT * FROM usuario WHERE usuario = ?");
     $sql->execute([$usuario]);
     $datos = $sql->fetch(PDO::FETCH_ASSOC);
@@ -26,7 +26,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Location: login.php?error=1");
         exit();
     }
-} else {
+} 
+else {
     header("Location: login.php");
     exit();
 }

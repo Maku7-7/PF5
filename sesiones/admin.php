@@ -23,7 +23,7 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "admin") {
 <main>
     <section class="login">
         <h2>Bienvenido, <?php echo htmlspecialchars($_SESSION["usuario"]); ?></h2>
-        <a href="cerrar_sesion.php">Cerrar sesión</a>
+        <a href="cerrar.php">Cerrar sesión</a>
     </section>
 </main>
 
