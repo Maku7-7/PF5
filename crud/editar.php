@@ -6,7 +6,7 @@ if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
     exit();
 }
 
-include("conexiones.php");
+require_once "../php/conexion.php";
 
 if(isset($_POST['actualizar'])){
     $id = $_POST['id_app'];

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("conexiones.php");
+require_once "../php/conexion.php";
 
 if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
     header("Location: index.html");
