@@ -1,31 +1,44 @@
 <?php
 session_start();
-require_once "../php/conexion.php";
-if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
-    header("Location: index.html");
-    exit();
-}
-$nombre = trim($_POST['nombre']);
-$categoria = trim($_POST['categoria']);
-$desarrollador = trim($_POST['desarrollador']);
 
-if(empty($nombre) || empty($categoria)){
-    echo "Faltan datos obligatorios";
-    exit();
-}
-if($categoria != "Productiva" && $categoria != "No productiva"){
-    echo "Categoria no valida";
+if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
+    header("Location: ../php/login.php");
     exit();
 }
 
-$sql = "INSERT INTO aplicaciones (nombre, categoria, desarrollador) VALUES ('$nombre', '$categoria', '$desarrollador')";
-$res = mysqli_query($conn, $sql);
-if($res){
+include("conexiones.php");
+
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: crud.php");
     exit();
 }
-else{
-    echo "No se pudo guardar";
-}
-?>
 
+$nombre = trim($_POST['nombre'] ?? '');
+$categoria = trim($_POST['categoria'] ?? '');
+$desarrollador = trim($_POST['desarrollador'] ?? '');
+
+if (empty($nombre) || empty($categoria)) {
+    die("Faltan datos obligatorios");
+}
+
+if ($categoria != "Productiva" && $categoria != "No productiva") {
+    die("Categoria no valida");
+}
+
+$sql = "INSERT INTO aplicaciones (nombre, categoria, desarrollador) VALUES (?, ?, ?)";
+
+$stmt = mysqli_prepare($conn, $sql);
+
+mysqli_stmt_bind_param($stmt, "sss", $nombre, $categoria, $desarrollador);
+
+if (mysqli_stmt_execute($stmt)) {
+    header("Location: crud.php");
+    exit();
+} 
+else {
+    echo "No se pudo guardar la aplicacion";
+}
+
+mysqli_stmt_close($stmt);
+mysqli_close($conn);
+?>
