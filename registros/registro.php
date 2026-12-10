@@ -1,7 +1,12 @@
+
 <?php
 session_start();
 if (isset($_SESSION["rol"])) {
-    header("Location: encuesta.php");
+    if ($_SESSION["rol"] == "admin") {
+        header("Location: admin.php");
+    } else {
+        header("Location: encuesta.php");
+    }
     exit();
 }
 ?>
@@ -10,7 +15,7 @@ if (isset($_SESSION["rol"])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de usuario</title>
+    <title>Registro</title>
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -18,19 +23,17 @@ if (isset($_SESSION["rol"])) {
 <header>
     <h1>Encuesta de dispositivos móviles</h1>
 </header>
-
 <main>
     <section class="login">
         <h2>Crear cuenta</h2>
         <p>Registra tus datos para participar</p>
-
         <?php if (isset($_GET["error"])) { ?>
             <p class="error">
                 <?php
                 if ($_GET["error"] == "existe") {
                     echo "Este usuario ya existe";
                 } 
-                else if ($_GET["error"] == "contr") {
+                else if ($_GET["error"] == "contrasena") {
                     echo "Las contraseñas no coinciden";
                 } 
                 else if ($_GET["error"] == "vacio") {
@@ -38,6 +41,9 @@ if (isset($_SESSION["rol"])) {
                 } 
                 else if ($_GET["error"] == "corta") {
                     echo "La contraseña debe tener al menos 6 caracteres";
+                } 
+                else {
+                    echo "No se pudo completar el registro";
                 }
                 ?>
             </p>
@@ -45,13 +51,13 @@ if (isset($_SESSION["rol"])) {
         <form action="registrar.php" method="POST">
             <label for="usuario">Nombre de usuario:</label>
             <input type="text" id="usuario" name="usuario" maxlength="50" required>
-            <label for="contr">Contraseña:</label>
-            <input type="password" id="contr" name="contr" minlength="6" required>
+            <label for="contrasena">Contraseña:</label>
+            <input type="password" id="contrasena" name="contrasena" minlength="6" required>
             <label for="confirmar">Confirmar contraseña:</label>
             <input type="password" id="confirmar" name="confirmar" minlength="6" required>
             <button type="submit">Registrarse</button>
         </form>
-        <p>¿Ya tienes cuenta? <a href="login.php">Iniciar sesión</a></p>
+        <p>¿Ya tienes cuenta? <a href="../php/login.php">Iniciar sesión</a></p>
     </section>
 </main>
 
@@ -61,3 +67,4 @@ if (isset($_SESSION["rol"])) {
 
 </body>
 </html>
+

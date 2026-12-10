@@ -3,7 +3,8 @@ session_start();
 if (isset($_SESSION["rol"])) {
     if ($_SESSION["rol"] == "admin") {
         header("Location: admin.php");
-    } else {
+    } 
+    else {
         header("Location: encuesta.php");
     }
     exit();
@@ -32,12 +33,16 @@ if (isset($_SESSION["rol"])) {
         <?php } ?>
 
         <form action="validarLogin.php" method="POST">
+            <?php if (isset($_GET["registro"])) { ?>
+            <p>¡Cuenta creada correctamente! Ya puedes iniciar sesión.</p>
+            <?php } ?>
             <label for="usuario">Usuario:</label>
             <input type="text" id="usuario" name="usuario" required>
             <label for="contrasena">Contraseña:</label>
             <input type="password" id="contrasena" name="contrasena" required>
             <button type="submit">Ingresar</button>
         </form>
+        <p>¿No tienes cuenta? <a href="registro.php">Regístrate aquí</a></p>
     </section>
 </main>
 
