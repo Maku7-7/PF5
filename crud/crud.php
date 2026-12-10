@@ -1,7 +1,8 @@
 <?php
 session_start();
-if(!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin'){
-    header("Location: index.html");
+
+if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
+    header("Location: ../php/login.php");
     exit();
 }
 
@@ -13,12 +14,12 @@ include("conexiones.php");
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestionar Apps | Uso Móvil</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
   <header class="encabezado-principal">
     <div class="contenedor-logo">
-      <img src="img/logocbt.jpg" alt="Logo CBTis 217" class="logo">
+      <img src="../img/logocbt.jpg" alt="Logo CBTis 217" class="logo">
     </div>
 
     <button id="btn-menu" class="boton-menu" aria-label="Abrir menú" aria-expanded="false">
@@ -96,7 +97,10 @@ include("conexiones.php");
               echo "<td>" . $row['desarrollador'] . "</td>";
               echo "<td>";
               echo "<a href='editar.php?id=" . $row['id_app'] . "'>Editar</a> ";
-              echo "<a href='Eliminar.php?id=" . $row['id_app'] . "' class='btn-borrar'>Eliminar</a>";
+              echo "<form action='Eliminar.php' method='POST' style='display:inline;'>";
+              echo "<input type='hidden' name='id' value='" . $row['id_app'] . "'>";
+              echo "<button type='submit' class='btn-borrar'>Eliminar</button>";
+              echo "</form>";
               echo "</td>";
               echo "</tr>";
           }
@@ -110,7 +114,7 @@ include("conexiones.php");
     <p>Diciembre de 2026 | CBTis 217 | Proyecto Final Programación 5° Semestre</p>
   </footer>
 
-  <script src="js/navbar.js"></script>
-  <script src="js/validaciones.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="	../js/validaciones.js"></script>
 </body>
 </html>
