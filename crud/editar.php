@@ -84,13 +84,13 @@ if (!$app) {
 
     <nav id="menu-principal" class="menu-principal" data-rol="admin">
       <ul>
-        <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
-        <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
-        <li><a href="../php/dashboard.php" data-role="admin">Dashboard</a></li>
-        <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
-        <li><a href="../reportes/reportes.php" data-role="admin">Reportes</a></li>
-        <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
-      </ul>
+          <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
+          <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
+          <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
+          <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
+          <li><a href="../crud/crud.php" data-role="admin">Gestionar Apps</a></li>
+          <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+    </ul>
     </nav>
   </header>
 
@@ -137,7 +137,7 @@ if (!$app) {
     <p>Diciembre de 2026 | CBTis 217 | Proyecto Final Programación 5° Semestre</p>
   </footer>
 
-  <script src="../js/navbar.js"></script>
-  <script src="../js/validaciones.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/validaciones.js"></script>
 </body>
 </html>

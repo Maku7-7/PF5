@@ -28,12 +28,12 @@ include("conexiones.php");
 
     <nav id="menu-principal" class="menu-principal" data-rol="admin">
       <ul>
-        <li><a href="encuesta.html" data-role="all">Responder Encuesta</a></li>
-        <li><a href="index.html" data-role="invitado">Iniciar Sesión</a></li>
-        <li><a href="dashboard.php" data-role="admin">Dashboard</a></li>
-        <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
-        <li><a href="reportes.php" data-role="admin">Reportes</a></li>
-        <li><a href="logout.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+        <li><a href="../php/encuesta.html" data-role="all">Responder Encuesta</a></li>
+        <li><a href="../php/index.html" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="../php/dashboard.php" data-role="admin">Dashboard</a></li>
+        <li><a href="../php/crud.php" data-role="admin">Gestionar Apps</a></li>
+        <li><a href="../php/reportes.php" data-role="admin">Reportes</a></li>
+        <li><a href="../php/logout.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
       </ul>
     </nav>
   </header>
@@ -115,6 +115,6 @@ include("conexiones.php");
   </footer>
 
   <script src="../js/navbar.js"></script>
-  <script src="	../js/validaciones.js"></script>
+  <script src="../js/validaciones.js"></script>
 </body>
 </html>

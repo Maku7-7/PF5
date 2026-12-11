@@ -16,7 +16,7 @@ if (isset($_SESSION["rol"])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inicio de sesión</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <header>
@@ -42,7 +42,7 @@ if (isset($_SESSION["rol"])) {
             <input type="password" id="contrasena" name="contrasena" required>
             <button type="submit">Ingresar</button>
         </form>
-        <p>¿No tienes cuenta? <a href="registro.php">Regístrate aquí</a></p>
+        <p>¿No tienes cuenta? <a href="../registros/registro.php">Regístrate aquí</a></p>
     </section>
 </main>
 

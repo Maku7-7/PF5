@@ -29,12 +29,12 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "admin") {
 
     <nav id="menu-principal" class="menu-principal" data-rol="admin">
       <ul>
-        <li><a href="encuesta.php" data-role="all">Responder Encuesta</a></li>
-        <li><a href="login.php" data-role="invitado">Iniciar Sesión</a></li>
-        <li><a href="admin.php" data-role="admin">Dashboard</a></li>
-        <li><a href="../crud/" data-role="admin">Gestionar Apps</a></li>
-        <li><a href="../reportes/" data-role="admin">Reportes</a></li>
-        <li><a href="cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+        <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
+        <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
+        <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
+        <li><a href="../crud/crud.php" data-role="admin">Gestionar Apps</a></li>
+        <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
       </ul>
     </nav>
   </header>
