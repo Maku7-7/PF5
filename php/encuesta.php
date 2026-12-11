@@ -27,11 +27,7 @@ if (!isset($_SESSION["rol"]) || $_SESSION["rol"] != "encuestado") {
 
     <nav id="menu-principal" class="menu-principal" data-rol="encuestado">
       <ul>
-        <li><a href="encuesta.php" data-role="all">Responder Encuesta</a></li>
-        <li><a href="login.php" data-role="invitado">Iniciar Sesión</a></li>
-        <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
         <li><a href="admin.php" data-role="admin">Dashboard</a></li>
-        <li><a href="../crud/crud.php" data-role="admin">Gestionar Apps</a></li>
         <li><a href="cerrar.php" data-role="encuestado" class="btn-salir">Cerrar Sesión</a></li>
       </ul>
     </nav>

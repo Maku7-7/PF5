@@ -28,8 +28,7 @@ include("conexiones.php");
 
     <nav id="menu-principal" class="menu-principal">
       <ul>
-        <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
-        <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="../php/login.php" data-role="invitado">Dashboard</a></li>
         <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
         <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
         <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
