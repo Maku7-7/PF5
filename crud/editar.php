@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -25,7 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['actualizar'])) {
     }
 
     $sql = "UPDATE aplicaciones SET nombre = ?, categoria = ?, desarrollador = ? WHERE id_app = ?";
-    $stmt = mysqli_prepare($conn, $sql);
+    $stmt = mysqli_prepare($conexion, $sql);
 
     mysqli_stmt_bind_param($stmt, "sssi", $nombre, $categoria, $desarrollador, $id);
 
@@ -38,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['actualizar'])) {
     }
 
     mysqli_stmt_close($stmt);
-    mysqli_close($conn);
+    mysqli_close($conexion);
     exit();
 }
 
@@ -50,13 +49,15 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 $id = (int) $_GET['id'];
 
 $sql_buscar = "SELECT * FROM aplicaciones WHERE id_app = ?";
-$stmt = mysqli_prepare($conn, $sql_buscar);
+$stmt = mysqli_prepare($conexion, $sql_buscar);
 
 mysqli_stmt_bind_param($stmt, "i", $id);
 mysqli_stmt_execute($stmt);
 
 $res_buscar = mysqli_stmt_get_result($stmt);
 $app = mysqli_fetch_assoc($res_buscar);
+
+mysqli_stmt_close($stmt);
 
 if (!$app) {
     header("Location: crud.php");
@@ -84,13 +85,13 @@ if (!$app) {
 
     <nav id="menu-principal" class="menu-principal" data-rol="admin">
       <ul>
-          <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
-          <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
-          <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
-          <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
-          <li><a href="../crud/crud.php" data-role="admin">Gestionar Apps</a></li>
-          <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
-    </ul>
+        <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
+        <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
+        <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
+        <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
+        <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+      </ul>
     </nav>
   </header>
 
@@ -137,7 +138,7 @@ if (!$app) {
     <p>Diciembre de 2026 | CBTis 217 | Proyecto Final Programación 5° Semestre</p>
   </footer>
 
-  <script src="js/navbar.js"></script>
-  <script src="js/validaciones.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/validaciones.js"></script>
 </body>
 </html>

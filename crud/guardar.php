@@ -27,7 +27,7 @@ if ($categoria != "Productiva" && $categoria != "No productiva") {
 
 $sql = "INSERT INTO aplicaciones (nombre, categoria, desarrollador) VALUES (?, ?, ?)";
 
-$stmt = mysqli_prepare($conn, $sql);
+$stmt = mysqli_prepare($conexion, $sql);
 
 mysqli_stmt_bind_param($stmt, "sss", $nombre, $categoria, $desarrollador);
 
@@ -40,5 +40,5 @@ else {
 }
 
 mysqli_stmt_close($stmt);
-mysqli_close($conn);
+mysqli_close($conexion);
 ?>

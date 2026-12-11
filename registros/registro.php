@@ -1,13 +1,15 @@
-
 <?php
 session_start();
-if (isset($_SESSION["rol"])) {
-    if ($_SESSION["rol"] == "admin") {
-        header("Location: admin.php");
-    } else {
-        header("Location: encuesta.php");
+
+if (isset($_SESSION['rol'])) {
+    if ($_SESSION['rol'] == 'admin') {
+        header("Location: ../php/admin.php");
+        exit();
+    } 
+    else {
+        header("Location: ../encuesta.php");
+        exit();
     }
-    exit();
 }
 ?>
 <!DOCTYPE html>

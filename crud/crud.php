@@ -26,14 +26,14 @@ include("conexiones.php");
       ☰
     </button>
 
-    <nav id="menu-principal" class="menu-principal" data-rol="admin">
+    <nav id="menu-principal" class="menu-principal">
       <ul>
-        <li><a href="../php/encuesta.html" data-role="all">Responder Encuesta</a></li>
-        <li><a href="../php/index.html" data-role="invitado">Iniciar Sesión</a></li>
-        <li><a href="../php/dashboard.php" data-role="admin">Dashboard</a></li>
-        <li><a href="../php/crud.php" data-role="admin">Gestionar Apps</a></li>
-        <li><a href="../php/reportes.php" data-role="admin">Reportes</a></li>
-        <li><a href="../php/logout.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
+        <li><a href="../php/encuesta.php" data-role="all">Responder Encuesta</a></li>
+        <li><a href="../php/login.php" data-role="invitado">Iniciar Sesión</a></li>
+        <li><a href="../registros/registro.php" data-role="invitado">Registrarse</a></li>
+        <li><a href="../php/admin.php" data-role="admin">Dashboard</a></li>
+        <li><a href="crud.php" data-role="admin">Gestionar Apps</a></li>
+        <li><a href="../php/cerrar.php" data-role="admin" class="btn-salir">Cerrar Sesión</a></li>
       </ul>
     </nav>
   </header>
@@ -88,7 +88,7 @@ include("conexiones.php");
         <tbody>
           <?php
           $sql = "SELECT * FROM aplicaciones";
-          $res = mysqli_query($conn, $sql);
+         $res = mysqli_query($conexion, $sql);
           while($row = mysqli_fetch_assoc($res)){
               echo "<tr>";
               echo "<td>" . $row['id_app'] . "</td>";
