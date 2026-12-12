@@ -3,6 +3,8 @@ character set utf8mb4
 collate utf8mb4_unicode_ci;
 
 use bd;
+insert usuario (usuario, contra, rol)
+values('admin', '1234567', 'admin');
 
 create table usuario (
     id int auto_increment primary key,
@@ -62,3 +64,8 @@ select u.usuario, a.nombre as aplicacion, r.edad,
 r.genero, r.horas_diarias, r.fecha_respuesta from respuestas_encuesta r
 inner join usuario u on r.id_usuario = u.id
 inner join aplicaciones a on r.id_app = a.id_app;
+
+select * from usuario;
+select * from reportes;
+select * from respuestas_encuesta;
+select * from aplicaciones;
