@@ -3,8 +3,6 @@ character set utf8mb4
 collate utf8mb4_unicode_ci;
 
 use bd;
-insert usuario (usuario, contra, rol)
-values('admin', '1234567', 'admin');
 
 create table usuario (
     id int auto_increment primary key,
@@ -69,3 +67,8 @@ select * from usuario;
 select * from reportes;
 select * from respuestas_encuesta;
 select * from aplicaciones;
+
+USE bd;
+INSERT INTO usuario (usuario, contra, rol)
+VALUES ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
+SELECT * FROM usuario;
